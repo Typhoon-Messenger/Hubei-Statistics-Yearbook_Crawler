@@ -38,15 +38,24 @@ def choose_city():
         user_choose_city_name = city_name_list[user_choose_city_num-1]      # 用户选择的城市名
         user_choose_city_link = allcity_msg[user_choose_city_name]          # 用户选择的城市页面链接
         print(f"用户选择：{user_choose_city_name} {user_choose_city_link}")
+        go_city()
     else:
         print('输入错误！！！')
         choose_city()
+
+city_downloads_dict = {}
 def go_city():
     print('========================================================')
     print(f"### 已获取到 [{user_choose_city_name}] 年鉴下载链接 ###")
-    city_file_msg = Get_City_File_Link(user_choose_city_link)
     #print(city_file_msg)
-    city_downloads_dict = {}
+    input_str = input('请输入 Y 确认下载：')
+    if input_str.lower() == 'y':
+        Start_Download_file()
+    Print_city_msg()
+    choose_city()
+
+def Start_Download_file():
+    city_file_msg = Get_City_File_Link(user_choose_city_link)
     i = 0
     for x in city_file_msg:
         i += 1
@@ -67,6 +76,6 @@ def go_city():
     print('========================================================')
     Print_city_msg()
     choose_city()
+
 Print_city_msg()
 choose_city()
-go_city()
