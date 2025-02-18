@@ -1,2 +1,4 @@
-from pathlib import Path
-print(Path(__file__).parent)
+while True:
+    str = input('123')
+    if str == 'exit':
+        exit()

@@ -21,7 +21,10 @@ def Print_city_msg():
 def choose_city():
     try:
         user_choose_city_num = 0
-        user_choose_city_num = int(input('请输入要查询城市的序号：'))
+        user_input_str = input('请输入要查询城市的序号(退出请输入exit)：')
+        if user_input_str == 'exit':
+            exit()
+        user_choose_city_num = int(user_input_str)
     except Exception:
         print("输入错误，已自动选择[全部]")
     if user_choose_city_num == 0:
